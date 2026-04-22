@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Portfolio</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      text-align: center;
+    }
+
+    header {
+      padding: 20px;
+    }
+
+    input {
+      padding: 10px;
+      margin: 10px;
+      border-radius: 6px;
+      border: none;
+      width: 200px;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      background: #ff7a18;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    #projects {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      color: black;
+      margin: 15px;
+      padding: 20px;
+      width: 260px;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>My Portfolio 🚀</h1>
+</header>
+
+<h2>Add Project</h2>
+<input id="name" placeholder="Project Name">
+<input id="desc" placeholder="Description">
+<br>
+<button onclick="addProject()">Add Project</button>
+
+<h2>My Projects</h2>
+<div id="projects"></div>
+
+<script>
+let projects = [];
+
+function showProjects() {
+  const container = document.getElementById("projects");
+  container.innerHTML = "";
+
+  projects.forEach(function(p) {
+    const div = document.createElement("div");
+    div.className = "card";
+    div.innerHTML = "<h3>" + p.name + "</h3><p>" + p.desc + "</p>";
+    container.appendChild(div);
+  });
+}
+
+function addProject() {
+  const name = document.getElementById("name").value;
+  const desc = document.getElementById("desc").value;
+
+  if (name === "" || desc === "") {
+    alert("Please fill all fields");
+    return;
+  }
+
+  projects.push({ name: name, desc: desc });
+
+  document.getElementById("name").value = "";
+  document.getElementById("desc").value = "";
+
+  showProjects();
+}
+</script>
+
+</body>
+</html>
